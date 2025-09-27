@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -g
+CFLAGS = -Wall -g -std=c17
 
 prog: arena.o test.o
 	$(CC) $(CFLAGS) -o prog arena.o test.o
