@@ -1,12 +1,11 @@
 typedef struct {
-	void* data_ptr;
-	size_t size_in_bytes; // how big the arena is in bytes
-	size_t top;					  
+	void* data;       // points to the start of the arena
+	size_t capacity;      // how big the arena is in bytes
+	size_t cursor;	          // this acts as my offset (last allocate memory location) 
 } Arena;
 
 void arenaInit(Arena* arena, size_t size);
-void arenaAdd(Arena* arena, void* element, size_t element_size);
+void* arenaAdd(Arena* arena, size_t element_size);
+void arenaReset(Arena* arena);
 void arenaFree(Arena* arena);
 
-// a macro that facilitates allocating kylobytes
-#define KB(x) x * 1024

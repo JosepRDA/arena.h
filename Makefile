@@ -1,12 +1,14 @@
-all: arena
+CC = gcc
+CFLAGS = -Wall -g
 
-arena: arena.o main.o
-	gcc arena.o main.o -o arena
+prog: arena.o test.o
+	$(CC) $(CFLAGS) -o prog arena.o test.o
 
-main.o:
-	gcc -o main.c -o main.o
+arena.o: arena.c
+	$(CC) $(CFLAGS) -c arena.c -o arena.o
 
-arena.o:
-	gcc -c arena.c -o arena.o
+test.o: test.c
+	$(CC) $(CFLAGS) -c test.c -o test.o
 
-
+clean:
+	rm -rf prog *.o
