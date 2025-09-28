@@ -9,8 +9,3 @@ void* arenaAdd(Arena* arena, size_t element_size, size_t alignment);
 void arenaReset(Arena* arena);
 void arenaFree(Arena* arena);
 
-#if defined(__cplusplus)
-#  define ALIGNOF(x) alignof(x)
-#else
-#  define ALIGNOF(x) _Alignof(x)
-#endif
